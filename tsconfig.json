@@ -1,17 +1,23 @@
 {
   "compilerOptions": {
-    "outDir": "./dist/",
+    "noEmit": true,
     "sourceMap": true,
     "noImplicitAny": true,
     "skipLibCheck": true,
-    "moduleResolution": "node",
-    "module": "commonjs",
+    "moduleResolution": "bundler",
+    "module": "es2020",
     "target": "es5",
     "jsx": "react",
     "allowJs": false,
     "declaration": true
   },
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "vitest.config.ts"
+  ],
   "exclude": [
-    "dist"
+    "dist",
+    "node_modules"
   ]
 }

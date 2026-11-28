@@ -20,6 +20,8 @@ jobs:
         run: pnpm install
       - name: Build
         run: pnpm build
+      - name: Test package entry points
+        run: pnpm test:package
       - name: Test
         run: pnpm test
       - name: Lint

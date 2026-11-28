@@ -1,16 +1,28 @@
 {
   "name": "tsharp",
   "type": "module",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "description": "",
-  "main": "dist/src/index.js",
-  "types": "dist/src/index.d.ts",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "test": "vitest run",
+    "test:package": "node scripts/test-package.mjs",
     "cover": "vitest run --coverage",
     "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" \"test/**/*.ts\" --fix",
-    "build": "tsc",
+    "build": "node scripts/build.mjs",
     "prepublishOnly": "pnpm run build",
     "postversion": "git push && git push --tags"
   },

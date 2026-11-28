@@ -19,6 +19,8 @@ jobs:
         run: pnpm install
       - name: Build
         run: pnpm run build # 假设项目中有build脚本，如果没有，可能需要调整或添加
+      - name: Test package entry points
+        run: pnpm test:package
       - name: Test
         run: pnpm test
       - name: Lint
