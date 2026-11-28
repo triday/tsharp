@@ -7,6 +7,9 @@ on:
 jobs:
   build-test-lint-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - name: Use Node.js
@@ -28,5 +31,3 @@ jobs:
         run: pnpm lint
       - name: Publish to npm
         run: pnpm publish --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
